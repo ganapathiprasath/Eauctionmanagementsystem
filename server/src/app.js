@@ -69,7 +69,9 @@ function createApp() {
   // Serve built React frontend in production (single-server deployment on Render/Railway)
   const clientDistPath = path.join(__dirname, '..', '..', 'client', 'dist');
   if (
-    (process.env.NODE_ENV === 'production' || process.env.SERVE_CLIENT === 'true') &&
+    (process.env.NODE_ENV === 'production' ||
+      process.env.RENDER === 'true' ||
+      process.env.SERVE_CLIENT === 'true') &&
     fs.existsSync(path.join(clientDistPath, 'index.html'))
   ) {
     app.use(express.static(clientDistPath));
